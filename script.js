@@ -1,3 +1,4 @@
+import {mod} from '/helpers.js';
 const form = document.querySelector('form');
 const monthName = [
 	undefined,
@@ -111,10 +112,6 @@ form.addEventListener('submit', event => {
 		alert(`Sometime between ${low[2]} ${monthName[low[1]]} ${low[0]} and ${high[2]} ${monthName[high[1]]} ${high[0]}`);
 	}
 });
-
-function mod(n, d) {
-	return ((n % d) + d) % d;
-}
 
 function makeYearStamp(year, month, day) {
 	return year + ((daysElapsedBy[month] + day - 1) / 365);
