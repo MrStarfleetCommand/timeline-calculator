@@ -7,7 +7,7 @@
 	</head>
 	<body>
 		<h1>Timeline Calculator</h1>
-		<form>
+		<form id="offset-calculator">
 			<select required name="qualification" id="qualification">
 				<option value="unqualified">(unqualified)</option>
 				<option value="approximately">About/Approximately</option>
@@ -25,10 +25,12 @@
 				<option value="before">before</option>
 				<option value="after">after</option>
 			</select>
-			<input required type="number" name="year" id="year" placeholder="YYYY" step="any">
-			<input required type="number" name="month" id="month" placeholder="MM" min="0" max="12">
-			<input required type="number" name="day" id="day" placeholder="DD" min="0" max="31">
-			<input type="submit" value="Submit" id="button">
+			<input required type="date" name="starting-point" id="starting-point">
+			<input type="submit" value="Calculate result">
+		</form>
+		<form id="year-converter">
+			<input required type="number" name="year" id="year" placeholder="YYYY" step="0.001">
+			<input type="submit" value="Convert value to date">
 		</form>
 		<script type="module" src="script.js"></script>
 	</body>
