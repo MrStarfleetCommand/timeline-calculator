@@ -46,6 +46,7 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	const dir = formData.get('dir');
 	const [year, month, day] = formData.get('starting-point').split('-').map(Number);
 	const startingPoint = makeYearStamp(year, month, day);
+	const plainDate = Temporal.PlainDate.from(formData.get('starting-point'));
 	let low;
 	let high;
 
@@ -80,7 +81,8 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 			low = makeYearStamp(year - Math.floor((diff - month + 12 + 1) / 12), mod(month - 1 - diff - 1, 12) + 1, day + 1);
 			high = makeYearStamp(year - Math.floor((diff - month + 12 - 1) / 12), mod(month - 1 - diff + 1, 12) + 1, day - 1);
 		} else if (step === 'days') {
-			low = startingPoint - (diff / 365);
+			low = plainDate.subtract({ days: diff });
+			low = makeYearStamp(low.year, low.month, low.day);
 			high = low;
 		}
 	} else {
@@ -105,7 +107,8 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 			low = makeYearStamp(year + Math.floor((diff + month - 1 - 1) / 12), mod(month - 1 + diff - 1, 12) + 1, day + 1);
 			high = makeYearStamp(year + Math.floor((diff + month - 1 + 1) / 12), mod(month - 1 + diff + 1, 12) + 1, day - 1);
 		} else if (step === 'days') {
-			low = startingPoint + (diff / 365);
+			low = plainDate.add({ days: diff });
+			low = makeYearStamp(low.year, low.month, low.day);
 			high = low;
 		}
 	}
