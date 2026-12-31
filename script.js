@@ -1,5 +1,4 @@
 import { mod } from '/helpers.js';
-const form = document.querySelector('form');
 const monthName = [
 	undefined,
 	'January',
@@ -31,16 +30,21 @@ const daysElapsedBy = [
 	31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30,
 ];
 
-form.addEventListener('submit', event => {
+document.querySelector('#year-converter').addEventListener('submit', event => {
 	event.preventDefault();
-	const formData = new FormData(form);
+	const formData = new FormData(event.target);
+	const ymd = makeYMD(Number(formData.get('year')));
+	alert(`${ ymd[2] } ${ monthName[ymd[1]] } ${ ymd[0] }`);
+});
+
+document.querySelector('#offset-calculator').addEventListener('submit', event => {
+	event.preventDefault();
+	const formData = new FormData(event.target);
 	const qualification = formData.get('qualification');
 	const diff = Number(formData.get('diff'));
 	const step = formData.get('step');
 	const dir = formData.get('dir');
-	const year = Number(formData.get('year'));
-	const month = Number(formData.get('month'));
-	const day = Number(formData.get('day'));
+	const [year, month, day] = formData.get('starting-point').split('-').map(Number);
 	const startingPoint = makeYearStamp(year, month, day);
 	let low;
 	let high;
@@ -118,7 +122,8 @@ function makeYearStamp(year, month, day) {
 }
 
 function makeYMD(yearStamp) {
-	const dayOfYear = mod(Math.floor((yearStamp - Math.floor(yearStamp)) * 365), 365) + 1;
+	yearStamp = Math.ceil(yearStamp * 1000) / 1000;
+	const dayOfYear = Math.floor(`0.${ String(yearStamp).split('.')[1] || 0 }` * 365) + 1;
 	let month;
 
 	if (dayOfYear > daysElapsedBy[12]) {
