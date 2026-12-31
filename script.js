@@ -118,7 +118,7 @@ function makeYearStamp(year, month, day) {
 }
 
 function makeYMD(yearStamp) {
-	const dayOfYear = Math.min(Math.round((yearStamp - Math.floor(yearStamp)) * 365) + 1, 365);
+	const dayOfYear = mod(Math.floor((yearStamp - Math.floor(yearStamp)) * 365), 365) + 1;
 	let month;
 
 	if (dayOfYear > daysElapsedBy[12]) {
