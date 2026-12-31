@@ -33,58 +33,58 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	if (dir === 'before') {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = yearStamp - diff - 1 + (1 / 365);
-				high = yearStamp - diff + 0.5;
+				low = yearStampToPlainDate(yearStamp - diff - 1).add({ days: 1 });
+				high = yearStampToPlainDate(yearStamp - diff + 0.5);
 			} else if (qualification === 'approximately') {
-				low = yearStamp - diff - 0.5;
-				high = yearStamp - diff + 0.5;
+				low = yearStampToPlainDate(yearStamp - diff - 0.5);
+				high = yearStampToPlainDate(yearStamp - diff + 0.5);
 			} else if (qualification === 'nearly') {
-				low = yearStamp - diff + (1 / 365);
-				high = yearStamp - diff + 0.5;
+				low = yearStampToPlainDate(yearStamp - diff).add({ days: 1 });
+				high = yearStampToPlainDate(yearStamp - diff + 0.5);
 			} else if (qualification === 'more-than') {
-				low = yearStamp - diff - 1 + (1 / 365);
-				high = yearStamp - diff - (1 / 365);
+				low = yearStampToPlainDate(yearStamp - diff - 1).add({ days: 1 });
+				high = yearStampToPlainDate(yearStamp - diff).subtract({ days: 1 });
 			} else {
-				low = yearStamp - diff;
+				low = yearStampToPlainDate(yearStamp - diff);
 				high = low;
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
-			low = plainDateToYearStamp(new Temporal.PlainDate(year - Math.floor((diff - month + 12 + 1) / 12), mod(month - 1 - diff - 1, 12) + 1, day + 1));
-			high = plainDateToYearStamp(new Temporal.PlainDate(year - Math.floor((diff - month + 12 - 1) / 12), mod(month - 1 - diff + 1, 12) + 1, day - 1));
+			low = new Temporal.PlainDate(year - Math.floor((diff - month + 12 + 1) / 12), mod(month - 1 - diff - 1, 12) + 1, day + 1);
+			high = new Temporal.PlainDate(year - Math.floor((diff - month + 12 - 1) / 12), mod(month - 1 - diff + 1, 12) + 1, day - 1);
 		} else if (step === 'days') {
-			low = plainDateToYearStamp(plainDate.subtract({ days: diff }));
+			low = plainDate.subtract({ days: diff });
 			high = low;
 		}
 	} else {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = yearStamp + diff - 0.5;
-				high = yearStamp + diff + 1 - (1 / 365);
+				low = yearStampToPlainDate(yearStamp + diff - 0.5);
+				high = yearStampToPlainDate(yearStamp + diff + 1).subtract({ days: 1 });
 			} else if (qualification === 'approximately') {
-				low = yearStamp + diff - 0.5;
-				high = yearStamp + diff + 0.5;
+				low = yearStampToPlainDate(yearStamp + diff - 0.5);
+				high = yearStampToPlainDate(yearStamp + diff + 0.5);
 			} else if (qualification === 'nearly') {
-				low = yearStamp + diff - 0.5;
-				high = yearStamp + diff - (1 / 365);
+				low = yearStampToPlainDate(yearStamp + diff - 0.5);
+				high = yearStampToPlainDate(yearStamp + diff).subtract({ days: 1 });
 			} else if (qualification === 'more-than') {
-				low = yearStamp + diff + (1 / 365);
-				high = yearStamp + diff + 1 - (1 / 365);
+				low = yearStampToPlainDate(yearStamp + diff).add({ days: 1 });
+				high = yearStampToPlainDate(yearStamp + diff + 1).subtract({ days: 1 });
 			} else {
-				low = yearStamp + diff;
+				low = yearStampToPlainDate(yearStamp + diff);
 				high = low;
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
-			low = plainDateToYearStamp(new Temporal.PlainDate(year + Math.floor((diff + month - 1 - 1) / 12), mod(month - 1 + diff - 1, 12) + 1, day + 1));
-			high = plainDateToYearStamp(new Temporal.PlainDate(year + Math.floor((diff + month - 1 + 1) / 12), mod(month - 1 + diff + 1, 12) + 1, day - 1));
+			low = new Temporal.PlainDate(year + Math.floor((diff + month - 1 - 1) / 12), mod(month - 1 + diff - 1, 12) + 1, day + 1);
+			high = new Temporal.PlainDate(year + Math.floor((diff + month - 1 + 1) / 12), mod(month - 1 + diff + 1, 12) + 1, day - 1);
 		} else if (step === 'days') {
-			low = plainDateToYearStamp(plainDate.add({ days: diff }));
+			low = plainDate.add({ days: diff });
 			high = low;
 		}
 	}
 
 	if (low) {
-		low = yearStampToPlainDate(low).toLocaleString('en-GB', { dateStyle: 'long' });
-		high = yearStampToPlainDate(high).toLocaleString('en-GB', { dateStyle: 'long' });
+		low = low.toLocaleString('en-GB', { dateStyle: 'long' });
+		high = high.toLocaleString('en-GB', { dateStyle: 'long' });
 		alert(`Sometime between ${ low } and ${ high }`);
 	}
 });
