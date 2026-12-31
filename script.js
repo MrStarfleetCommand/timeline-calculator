@@ -1,4 +1,4 @@
-import {mod} from '/helpers.js';
+import { mod } from '/helpers.js';
 const form = document.querySelector('form');
 const monthName = [
 	undefined,
@@ -149,3 +149,5 @@ function makeYMD(yearStamp) {
 
 	return [Math.floor(yearStamp), month, dayOfYear - daysElapsedBy[month]];
 }
+
+export { makeYearStamp, makeYMD };
