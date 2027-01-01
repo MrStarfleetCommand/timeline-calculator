@@ -44,14 +44,12 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 				high = subtract(plainDate, diff).subtract({ days: 1 });
 			} else {
 				low = subtract(plainDate, diff);
-				high = low;
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
 			low = new Temporal.PlainDate(year - Math.floor((diff - month + 12 + 1) / 12), mod(month - 1 - diff - 1, 12) + 1, day + 1);
 			high = new Temporal.PlainDate(year - Math.floor((diff - month + 12 - 1) / 12), mod(month - 1 - diff + 1, 12) + 1, day - 1);
 		} else if (step === 'days') {
 			low = plainDate.subtract({ days: diff });
-			high = low;
 		}
 	} else {
 		if (step === 'years') {
@@ -69,21 +67,22 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 				high = add(plainDate, diff + 1).subtract({ days: 1 });
 			} else {
 				low = add(plainDate, diff);
-				high = low;
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
 			low = new Temporal.PlainDate(year + Math.floor((diff + month - 1 - 1) / 12), mod(month - 1 + diff - 1, 12) + 1, day + 1);
 			high = new Temporal.PlainDate(year + Math.floor((diff + month - 1 + 1) / 12), mod(month - 1 + diff + 1, 12) + 1, day - 1);
 		} else if (step === 'days') {
 			low = plainDate.add({ days: diff });
-			high = low;
 		}
 	}
 
-	if (low) {
-		low = low.toLocaleString('en-GB', { dateStyle: 'long' });
-		high = high.toLocaleString('en-GB', { dateStyle: 'long' });
+	low = low?.toLocaleString('en-GB', { dateStyle: 'long' });
+	high = high?.toLocaleString('en-GB', { dateStyle: 'long' });
+
+	if (low && high) {
 		alert(`Sometime between ${ low } and ${ high }`);
+	} else if (low) {
+		alert(low);
 	}
 });
 
