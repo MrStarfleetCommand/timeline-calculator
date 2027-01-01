@@ -15,7 +15,6 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	const step = formData.get('step');
 	const dir = formData.get('dir');
 	const plainDate = Temporal.PlainDate.from(formData.get('starting-point'));
-	const { year, month, day } = plainDate;
 	let low;
 	let high;
 
@@ -24,9 +23,6 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	console.log(step);
 	console.log(dir);
 	console.log(plainDate);
-	console.log(year);
-	console.log(month);
-	console.log(day);
 
 	if (dir === 'before') {
 		if (step === 'years') {
@@ -46,8 +42,8 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 				low = subtract(plainDate, diff);
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
-			low = new Temporal.PlainDate(year - Math.floor((diff - month + 12 + 1) / 12), mod(month - 1 - diff - 1, 12) + 1, day + 1);
-			high = new Temporal.PlainDate(year - Math.floor((diff - month + 12 - 1) / 12), mod(month - 1 - diff + 1, 12) + 1, day - 1);
+			low = plainDate.subtract({ months: diff + 1 }).add( {days: 1} );
+			high = plainDate.subtract({ months: diff - 1, days: 1 });
 		} else if (step === 'days') {
 			low = plainDate.subtract({ days: diff });
 		}
@@ -69,8 +65,8 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 				low = add(plainDate, diff);
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
-			low = new Temporal.PlainDate(year + Math.floor((diff + month - 1 - 1) / 12), mod(month - 1 + diff - 1, 12) + 1, day + 1);
-			high = new Temporal.PlainDate(year + Math.floor((diff + month - 1 + 1) / 12), mod(month - 1 + diff + 1, 12) + 1, day - 1);
+			low = plainDate.add({ months: diff - 1, days: 1 });
+			high = plainDate.add({ months: diff + 1 }).subtract( {days: 1} );
 		} else if (step === 'days') {
 			low = plainDate.add({ days: diff });
 		}
@@ -125,5 +121,3 @@ function yearStampToPlainDate(yearStamp) {
 	const plainDate = new Temporal.PlainDate(Math.floor(yearStamp), 1, 1);
 	return plainDate.add({ days: Math.floor(getDecimalPart(yearStamp) * plainDate.daysInYear) });
 }
-
-export { plainDateToYearStamp, yearStampToPlainDate };
