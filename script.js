@@ -12,71 +12,75 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	const diff = Number(formData.get('diff'));
 	const step = formData.get('step');
 	const dir = formData.get('dir');
-	const plainDate = Temporal.PlainDate.from(formData.get('starting-point'));
+	const date1 = formData.get('date-1');
+	const date2 = formData.get('date-2');
+	const plainDate1 = Temporal.PlainDate.from(date1 < date2 ? date1 : date2 || date1);
+	const plainDate2 = Temporal.PlainDate.from(date1 < date2 ? date2 : date1);
 	let low;
 	let high;
 
-	console.log(qualification);
-	console.log(diff);
-	console.log(step);
-	console.log(dir);
-	console.log(plainDate);
+	console.log(plainDate1);
+	console.log(plainDate2);
 
 	if (dir === 'before') {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = subtract(plainDate, Math.floor(diff) + 1).add({ days: 1 });
-				high = subtract(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).subtract({ days: 1 });
+				low = subtract(plainDate1, Math.floor(diff) + 1).add({ days: 1 });
+				high = subtract(plainDate2, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).subtract({ days: 1 });
 			} else if (qualification === 'approximately') {
-				low = subtract(plainDate, Math.min(diff + 0.5, Math.floor(diff) + 1)).add({ days: 1 });
-				high = subtract(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).subtract({ days: 1 });
+				low = subtract(plainDate1, Math.min(diff + 0.5, Math.floor(diff) + 1)).add({ days: 1 });
+				high = subtract(plainDate2, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).subtract({ days: 1 });
 			} else if (qualification === 'nearly') {
-				low = subtract(plainDate, diff).add({ days: 1 });
-				high = subtract(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).subtract({ days: 1 });
+				low = subtract(plainDate1, diff).add({ days: 1 });
+				high = subtract(plainDate2, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).subtract({ days: 1 });
 			} else if (qualification === 'more-than') {
-				low = subtract(plainDate, Math.floor(diff) + 1).add({ days: 1 });
-				high = subtract(plainDate, diff).subtract({ days: 1 });
+				low = subtract(plainDate1, Math.floor(diff) + 1).add({ days: 1 });
+				high = subtract(plainDate2, diff).subtract({ days: 1 });
 			} else {
-				low = subtract(plainDate, diff);
+				low = subtract(plainDate1, diff);
+				high = subtract(plainDate2, diff);
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
-			low = plainDate.subtract({ months: diff + 1 }).add( {days: 1} );
-			high = plainDate.subtract({ months: diff - 1, days: 1 });
+			low = plainDate1.subtract({ months: diff + 1 }).add( {days: 1} );
+			high = plainDate2.subtract({ months: diff - 1, days: 1 });
 		} else if (step === 'days') {
-			low = plainDate.subtract({ days: diff });
+			low = plainDate1.subtract({ days: diff });
+			high = plainDate2.subtract({ days: diff });
 		}
 	} else {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = add(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).add({ days: 1 });
-				high = add(plainDate, Math.floor(diff) + 1).subtract({ days: 1 });
+				low = add(plainDate1, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).add({ days: 1 });
+				high = add(plainDate2, Math.floor(diff) + 1).subtract({ days: 1 });
 			} else if (qualification === 'approximately') {
-				low = add(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).add({ days: 1 });
-				high = add(plainDate, Math.min(diff + 0.5, Math.floor(diff) + 1)).subtract({ days: 1 });
+				low = add(plainDate1, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).add({ days: 1 });
+				high = add(plainDate2, Math.min(diff + 0.5, Math.floor(diff) + 1)).subtract({ days: 1 });
 			} else if (qualification === 'nearly') {
-				low = add(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).add({ days: 1 });
-				high = add(plainDate, diff).subtract({ days: 1 });
+				low = add(plainDate1, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0)).add({ days: 1 });
+				high = add(plainDate2, diff).subtract({ days: 1 });
 			} else if (qualification === 'more-than') {
-				low = add(plainDate, diff).add({ days: 1 });
-				high = add(plainDate, Math.floor(diff) + 1).subtract({ days: 1 });
+				low = add(plainDate1, diff).add({ days: 1 });
+				high = add(plainDate2, Math.floor(diff) + 1).subtract({ days: 1 });
 			} else {
-				low = add(plainDate, diff);
+				low = add(plainDate1, diff);
+				high = add(plainDate2, diff);
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
-			low = plainDate.add({ months: diff - 1, days: 1 });
-			high = plainDate.add({ months: diff + 1 }).subtract( {days: 1} );
+			low = plainDate1.add({ months: diff - 1, days: 1 });
+			high = plainDate2.add({ months: diff + 1 }).subtract( {days: 1} );
 		} else if (step === 'days') {
-			low = plainDate.add({ days: diff });
+			low = plainDate1.add({ days: diff });
+			high = plainDate2.add({ days: diff });
 		}
 	}
 
-	low = low?.toLocaleString('en-GB', { dateStyle: 'long' });
-	high = high?.toLocaleString('en-GB', { dateStyle: 'long' });
+	low = low.toLocaleString('en-GB', { dateStyle: 'long' });
+	high = high.toLocaleString('en-GB', { dateStyle: 'long' });
 
-	if (low && high) {
-		alert(`Sometime between ${ low } and ${ high }`);
-	} else if (low) {
+	if (low === high) {
 		alert(low);
+	} else {
+		alert(`Sometime between ${ low } and ${ high }`);
 	}
 });
 
