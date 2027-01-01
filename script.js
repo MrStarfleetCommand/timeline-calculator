@@ -1,5 +1,3 @@
-import { mod } from '/helpers.js';
-
 document.querySelector('#year-converter').addEventListener('submit', event => {
 	event.preventDefault();
 	const formData = new FormData(event.target);
