@@ -15,7 +15,6 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	const step = formData.get('step');
 	const dir = formData.get('dir');
 	const plainDate = Temporal.PlainDate.from(formData.get('starting-point'));
-	const yearStamp = plainDateToYearStamp(plainDate);
 	const { year, month, day } = plainDate;
 	let low;
 	let high;
@@ -25,7 +24,6 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	console.log(step);
 	console.log(dir);
 	console.log(plainDate);
-	console.log(yearStamp);
 	console.log(year);
 	console.log(month);
 	console.log(day);
@@ -33,19 +31,19 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	if (dir === 'before') {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = yearStampToPlainDate(yearStamp - diff - 1).add({ days: 1 });
-				high = yearStampToPlainDate(yearStamp - diff + 0.5);
+				low = subtract(plainDate, diff + 1).add({ days: 1 });
+				high = subtract(plainDate, diff - 0.5);
 			} else if (qualification === 'approximately') {
-				low = yearStampToPlainDate(yearStamp - diff - 0.5);
-				high = yearStampToPlainDate(yearStamp - diff + 0.5);
+				low = subtract(plainDate, diff + 0.5);
+				high = subtract(plainDate, diff - 0.5);
 			} else if (qualification === 'nearly') {
-				low = yearStampToPlainDate(yearStamp - diff).add({ days: 1 });
-				high = yearStampToPlainDate(yearStamp - diff + 0.5);
+				low = subtract(plainDate, diff).add({ days: 1 });
+				high = subtract(plainDate, diff - 0.5);
 			} else if (qualification === 'more-than') {
-				low = yearStampToPlainDate(yearStamp - diff - 1).add({ days: 1 });
-				high = yearStampToPlainDate(yearStamp - diff).subtract({ days: 1 });
+				low = subtract(plainDate, diff + 1).add({ days: 1 });
+				high = subtract(plainDate, diff).subtract({ days: 1 });
 			} else {
-				low = yearStampToPlainDate(yearStamp - diff);
+				low = subtract(plainDate, diff);
 				high = low;
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
@@ -58,19 +56,19 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	} else {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = yearStampToPlainDate(yearStamp + diff - 0.5);
-				high = yearStampToPlainDate(yearStamp + diff + 1).subtract({ days: 1 });
+				low = add(plainDate, diff - 0.5);
+				high = add(plainDate, diff + 1).subtract({ days: 1 });
 			} else if (qualification === 'approximately') {
-				low = yearStampToPlainDate(yearStamp + diff - 0.5);
-				high = yearStampToPlainDate(yearStamp + diff + 0.5);
+				low = add(plainDate, diff - 0.5);
+				high = add(plainDate, diff + 0.5);
 			} else if (qualification === 'nearly') {
-				low = yearStampToPlainDate(yearStamp + diff - 0.5);
-				high = yearStampToPlainDate(yearStamp + diff).subtract({ days: 1 });
+				low = add(plainDate, diff - 0.5);
+				high = add(plainDate, diff).subtract({ days: 1 });
 			} else if (qualification === 'more-than') {
-				low = yearStampToPlainDate(yearStamp + diff).add({ days: 1 });
-				high = yearStampToPlainDate(yearStamp + diff + 1).subtract({ days: 1 });
+				low = add(plainDate, diff).add({ days: 1 });
+				high = add(plainDate, diff + 1).subtract({ days: 1 });
 			} else {
-				low = yearStampToPlainDate(yearStamp + diff);
+				low = add(plainDate, diff);
 				high = low;
 			}
 		} else if (step === 'months' && qualification === 'unqualified') {
@@ -88,6 +86,20 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 		alert(`Sometime between ${ low } and ${ high }`);
 	}
 });
+
+function add(plainDate, years) {
+	if (Number.isSafeInteger(years)) {
+		return plainDate.add({ years });
+	}
+	return yearStampToPlainDate(plainDateToYearStamp(plainDate) + years);
+}
+
+function subtract(plainDate, years) {
+	if (Number.isSafeInteger(years)) {
+		return plainDate.subtract({ years });
+	}
+	return yearStampToPlainDate(plainDateToYearStamp(plainDate) - years);
+}
 
 function plainDateToYearStamp(plainDate) {
 	if (!(plainDate instanceof Temporal.PlainDate)) {
