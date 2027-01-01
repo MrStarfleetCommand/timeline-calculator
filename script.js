@@ -31,16 +31,16 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	if (dir === 'before') {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = subtract(plainDate, diff + 1).add({ days: 1 });
-				high = subtract(plainDate, diff - 0.5);
+				low = subtract(plainDate, Math.floor(diff) + 1).add({ days: 1 });
+				high = subtract(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0));
 			} else if (qualification === 'approximately') {
-				low = subtract(plainDate, diff + 0.5);
-				high = subtract(plainDate, diff - 0.5);
+				low = subtract(plainDate, Math.min(diff + 0.5, Math.floor(diff) + 1));
+				high = subtract(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0));
 			} else if (qualification === 'nearly') {
 				low = subtract(plainDate, diff).add({ days: 1 });
-				high = subtract(plainDate, diff - 0.5);
+				high = subtract(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0));
 			} else if (qualification === 'more-than') {
-				low = subtract(plainDate, diff + 1).add({ days: 1 });
+				low = subtract(plainDate, Math.floor(diff) + 1).add({ days: 1 });
 				high = subtract(plainDate, diff).subtract({ days: 1 });
 			} else {
 				low = subtract(plainDate, diff);
@@ -54,17 +54,17 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	} else {
 		if (step === 'years') {
 			if (qualification === 'unqualified') {
-				low = add(plainDate, diff - 0.5);
-				high = add(plainDate, diff + 1).subtract({ days: 1 });
+				low = add(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0));
+				high = add(plainDate, Math.floor(diff) + 1).subtract({ days: 1 });
 			} else if (qualification === 'approximately') {
-				low = add(plainDate, diff - 0.5);
-				high = add(plainDate, diff + 0.5);
+				low = add(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0));
+				high = add(plainDate, Math.min(diff + 0.5, Math.floor(diff) + 1));
 			} else if (qualification === 'nearly') {
-				low = add(plainDate, diff - 0.5);
+				low = add(plainDate, Math.max(diff - 0.5, Math.ceil(diff) - 1, 0));
 				high = add(plainDate, diff).subtract({ days: 1 });
 			} else if (qualification === 'more-than') {
 				low = add(plainDate, diff).add({ days: 1 });
-				high = add(plainDate, diff + 1).subtract({ days: 1 });
+				high = add(plainDate, Math.floor(diff) + 1).subtract({ days: 1 });
 			} else {
 				low = add(plainDate, diff);
 			}
