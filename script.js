@@ -86,18 +86,22 @@ document.querySelector('#offset-calculator').addEventListener('submit', event =>
 	}
 });
 
+function getDecimalPart(n) {
+	return Number(`0.${ String(n).split('.')[1] || 0 }`);
+}
+
 function add(plainDate, years) {
-	if (Number.isSafeInteger(years)) {
-		return plainDate.add({ years });
-	}
-	return yearStampToPlainDate(plainDateToYearStamp(plainDate) + years);
+	return plainDate.add({
+		years: Math.floor(years),
+		days: Math.floor(getDecimalPart(years) * plainDate.daysInYear),
+	});
 }
 
 function subtract(plainDate, years) {
-	if (Number.isSafeInteger(years)) {
-		return plainDate.subtract({ years });
-	}
-	return yearStampToPlainDate(plainDateToYearStamp(plainDate) - years);
+	return plainDate.subtract({
+		years: Math.floor(years),
+		days: Math.floor(getDecimalPart(years) * plainDate.daysInYear),
+	});
 }
 
 function plainDateToYearStamp(plainDate) {
@@ -119,7 +123,7 @@ function yearStampToPlainDate(yearStamp) {
 	}
 	yearStamp = Math.ceil(yearStamp * 1000) / 1000;
 	const plainDate = new Temporal.PlainDate(Math.floor(yearStamp), 1, 1);
-	return plainDate.add({ days: Math.floor(`0.${ String(yearStamp).split('.')[1] || 0 }` * plainDate.daysInYear) });
+	return plainDate.add({ days: Math.floor(getDecimalPart(yearStamp) * plainDate.daysInYear) });
 }
 
 export { plainDateToYearStamp, yearStampToPlainDate };
