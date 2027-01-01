@@ -8,28 +8,29 @@
 	<body>
 		<h1>Timeline Calculator</h1>
 		<form id="offset-calculator">
-			<select required name="qualification" id="qualification">
+			<select id="qualification" name="qualification" required>
 				<option value="unqualified">(unqualified)</option>
 				<option value="approximately">About/Approximately</option>
 				<option value="nearly">Almost/Nearly</option>
 				<option value="more-than">Over/More than</option>
 				<option value="exactly">Exactly</option>
 			</select>
-			<input required type="number" name="diff" id="diff" min="0" step="any">
-			<select required name="step" id="step">
+			<input id="diff" name="diff" type="number" required min="0" step="any">
+			<select id="step" name="step" required>
 				<option value="years">years</option>
 				<option value="months">months</option>
 				<option value="days">days</option>
 			</select>
-			<select required name="dir" id="dir">
+			<select id="dir" name="dir" required>
 				<option value="before">before</option>
 				<option value="after">after</option>
 			</select>
-			<input required type="date" name="starting-point" id="starting-point">
+			<input id="date-1" name="date-1" type="date" required>
+			<input id="date-2" name="date-2" type="date">
 			<input type="submit" value="Calculate result">
 		</form>
 		<form id="year-converter">
-			<input required type="number" name="year" id="year" placeholder="YYYY" step="0.001">
+			<input id="year" name="year" type="number" required placeholder="YYYY" step="0.001">
 			<input type="submit" value="Convert value to date">
 		</form>
 		<script type="module" src="script.js"></script>
