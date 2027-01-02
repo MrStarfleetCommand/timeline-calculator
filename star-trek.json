@@ -1,15 +1,53 @@
 {
 	"events": [
 		{
-			"name": "James T. Kirk", "type": "birthdate", "year": 2233,
-			"month": 3, "day": 22, "info": "See https://memory-alpha.fandom.com/wiki/File:Historical_archive,_Starfleet_(production_resource).jpg"
+			"name": "diwali", "type": "holiday",
+			"low": { "month": 10, "day": 1 },
+			"high": { "month": 11, "day": 30 },
+			"info": "Diwali occurrs annually sometime between mid October and mid November, with the exact dates varying year to year."
 		},
 		{
-			"name": "Enterprise-D commissioned", "type": "event",
-			"stardate": 41025.5, "year": 2363, "info": [
+			"name": "william t. riker", "type": "birthdate", "year": 2335,
+			"month": 8, "day": 19,
+			"info": "Per https://memory-alpha.fandom.com/wiki/File:William_T._Riker%27s_personnel_file.jpg"
+		},
+		{
+			"name": "picard takes command of enterprise-d", "type": "event",
+			"stardate": 41124,
+			"info": "In 'The Drumhead', Picard says that he has captained the Enterprise since this stardate."
+		},
+		{ "name": "sarek", "type": "birthdate" },
+		{
+			"name": "eminiar vii first contact", "type": "event", "year": 2217,
+			"info": "Per https://memory-alpha.fandom.com/wiki/File:Historical_archive,_Starfleet_(production_resource).jpg"
+		},
+		{
+			"name": "kirk and sulu begin serving together", "type": "event",
+			"high": "Where No Man Has Gone Before",
+			"info": "Sulu was serving with Kirk by 'Where No Man Has Gone Before'."
+		},
+		{
+			"name": "valiant disappears", "type": "event",
+			"low": { "year": 2065 },
+			"info": "The low-end is the Valient's launch date per https://memory-alpha.fandom.com/wiki/File:Historical_archive,_Starfleet_(production_resource).jpg"
+		},
+		{
+			"name": "human-vulcan first contact", "type": "event",
+			"year": 2063, "month": 4, "day": 5,
+			"info": "Per Star Trek: First Contact"
+		},
+		{
+			"name": "enterprise-d commissioned", "type": "event",
+			"stardate": 41025.5, "year": 2363,
+			"info": [
 				"The stardate is from the dedication plaque (https://memory-alpha.fandom.com/wiki/USS_Enterprise_(NCC-1701-D)_dedication_plaque).",
 				"The stardate is placed in 2363 by 'The Star Gazer' (https://web.archive.org/web/20220809233049/https://twitter.com/DaveBlass/status/1501055817088335873)."
 			]
+		},
+		{
+			"name": "james t. kirk", "type": "birthdate", "year": 2233,
+			"month": 3, "day": 22,
+			"info": "See https://memory-alpha.fandom.com/wiki/File:Historical_archive,_Starfleet_(production_resource).jpg"
 		},
 		{ "name": "Where No Man Has Gone Before", "stardate": 1312.4 },
 		{ "name": "Mudd's Women", "stardate": 1329.8 },
@@ -214,10 +252,17 @@
 		{ "name": "Remember Me", "stardate": 44161.2 },
 		{ "name": "Legacy", "stardate": 44215.2 },
 		{ "name": "Reunion", "stardate": 44246.3 },
-		{ "name": "Future Imperfect", "stardate": 44286.5 },
+		{
+			"name": "Future Imperfect", "stardate": 44286.5,
+			"birthday": "william t. riker",
+			"info": "This episode is set during William T. Riker's birthday."
+		},
 		{ "name": "Final Mission", "stardate": 44307.3 },
 		{ "name": "The Loss", "stardate": 44356.9 },
-		{ "name": "Data's Day", "stardate": 44390.1 },
+		{
+			"name": "Data's Day", "stardate": 44390.1, "holiday": "diwali",
+			"info": "Data says, '[E]vents occurring today include... a celebration of the Hindu Festival of Lights [Diwali]....'"
+		},
 		{ "name": "The Wounded", "stardate": 44429.6 },
 		{ "name": "Devil's Due", "stardate": 44474.5 },
 		{ "name": "Clues", "stardate": 44502.7 },
@@ -225,7 +270,11 @@
 		{ "name": "Night Terrors", "stardate": 44631.2 },
 		{ "name": "Identity Crisis", "stardate": 44664.5 },
 		{ "name": "The Nth Degree", "stardate": 44704.2 },
-		{ "name": "Qpid", "stardate": 44741.9 },
+		{
+			"name": "Qpid", "stardate": 44741.9,
+			"year": ["Captain's Holiday", "plus", 1],
+			"info": "Vash says she met Picard on Risa (in 'Captain's Holiday'). Crusher then says to Picard, 'That must have been during your vacation last year.'"
+		},
 		{ "name": "The Drumhead", "stardate": 44769.2 },
 		{ "name": "Half a Life", "stardate": 44805.3 },
 		{ "name": "The Host", "stardate": 44821.3 },
@@ -340,7 +389,10 @@
 		{ "name": "Phage", "stardate": 48532.4 },
 		{ "name": "Destiny", "stardate": 48543.2 },
 		{ "name": "The Cloud", "stardate": 48546.2 },
-		{ "name": "Eye of the Needle", "stardate": 48579.4 },
+		{
+			"name": "Eye of the Needle", "stardate": 48579.4, "year": 2371,
+			"info": "Telek R'Mor, having unwittingly traveled into the future, says that it is 2351, prompting Chakotay to reply, 'But... this is 2371.'"
+		},
 		{ "name": "Ex Post Facto", "stardate": 48610.1 },
 		{ "name": "Emanations", "stardate": 48623.5 },
 		{ "name": "Star Trek Generations", "stardate": 48632.4 },
@@ -354,7 +406,10 @@
 		{ "name": "Projections", "stardate": 48892.1 },
 		{ "name": "Elogium", "stardate": 48921.3 },
 		{ "name": "The Adversary", "stardate": 48959.1 },
-		{ "name": "The 37's", "stardate": 48975.1 },
+		{
+			"name": "The 37's", "stardate": 48975.1, "year": 2371,
+			"info": "Janeway says, 'The year is 2371...'"
+		},
 		{ "name": "Initiations", "stardate": 49005.3 },
 		{ "name": "Non Sequitur", "stardate": 49011 },
 		{ "name": "The Way of the Warrior", "stardate": 49011.4 },
@@ -496,7 +551,13 @@
 		{ "name": "Natural Law", "stardate": 54827.7 },
 		{ "name": "Homestead", "stardate": 54868.6 },
 		{ "name": "Renaissance Man", "stardate": 54890.7 },
-		{ "name": "Endgame", "stardate": 54973.4 },
+		{
+			"name": "Endgame", "stardate": 54973.4, "year": 2378,
+			"info": [
+				"Per https://web.archive.org/web/20220809233049/https://twitter.com/DaveBlass/status/1501055817088335873 (The Star Gazer), Voyager returned home in 2378.",
+				"That event occurred in this episode."
+			]
+		},
 		{ "name": "Star Trek Nemesis", "stardate": 56844.9 },
 		{ "name": "Second Contact", "stardate": 57436.2 },
 		{ "name": "Temporal Edict", "stardate": 57501.4 },
@@ -544,14 +605,55 @@
 	],
 	"relationships": [
 		[
-			"James T. Kirk", "is", [34, "years old"], "in", "The Deadly Years",
+			"james t. kirk", "is", [34, "years old"], "in", "The Deadly Years",
 			"Kirk says, 'I'm thirty four years old.'"
 		],
 		[
 			"Data's Day", "is exactly", [1550, "days"], "after",
-			"Enterprise-D commissioned",
+			"enterprise-d commissioned",
 			"Data says, 'This is the 1,550th day since the Enterprise was commissioned.'"
 		],
+		[
+			"Homestead", "is exactly", [315, "years"], "after",
+			"human-vulcan first contact",
+			"Neelix says, 'In honor of the 315th anniversary of his ancestors' arrival on Earth, I've asked Mr. Tuvok to recite the first words spoken to Humans by a Vulcan.'"
+		],
+		[
+			"Where No Man Has Gone Before", "is more than", [200, "years"],
+			"after", "valiant disappears",
+			"Kirk said that, 'From directly ahead, we're picking up a recorded distress signal, the call letters of a vessel which has been missing for over two centuries [the SS Valiant].'"
+		],
+		[
+			"The Deadly Years", "is", [2, "years"], "after",
+			"kirk and sulu begin serving together",
+			"Spock asks Hikaru, 'How long have you served with Captain Kirk?' Sulu responds, 'Two years, sir.'"
+		],
+		[
+			"A Taste of Armageddon", "is more than", [50, "years"], "after",
+			"eminiar vii first contact",
+			"Spock says, 'When first contacted more than fifty years ago, Eminiar VII was at war with its nearest neighbor.'"
+		],
+		[
+			"sarek", "is", [202, "years old"], "in", "Sarek",
+			"Picard says that Sarek is 'two hundred and two years old.'"
+		],
+		[
+			"sarek", "is exactly", [102.437, "years old"], "in",
+			"Journey to Babel",
+			"McCoy says of Sarek: 'After all, you're only a hundred and two.' Sarek corrects him, '102.437 precisely, Doctor, measured in your years.'"
+		],
+		[
+			"The Drumhead", "is more than", [3, "years"], "after",
+			"picard takes command of enterprise-d",
+			"Picard says that he has captained the Enterprise for 'over three years'"
+		],
+		[
+			"Ship In A Bottle", "is about", [4, "years"], "after",
+			"Elementary, Dear Data",
+			"Barclay says it has been 'about four years' since the program was active (in 'Elementary, Dear Data')."
+		]
+	],
+	"ignore": [
 		[
 			"NAME", "is about", [5, "years"], "after", "NAME",
 			"INFO"
